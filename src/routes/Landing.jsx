@@ -4,11 +4,11 @@ import { Notebook, CheckCircle, Zap, Lock } from "lucide-react";
 
 function Landing() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-100 to-white ">
+    <div className="min-h-screen bg-gradient-to-b from-indigo-50 to-white ">
       <div className="container mx-auto px-4 py-16 ">
         <div className="text-center mb-16">
-          <div className="flex items-center justify-center mb-6">
-            <Notebook className="w-16 h-16 text-blue-500" />
+          <div className="flex justify-center mb-6">
+            <Notebook className="w-16 h-16 text-indigo-600" />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-gray-600 max-w-2xl mx-auto mb-8">
             Capture your ideas with QuickNotes
@@ -31,6 +31,44 @@ function Landing() {
               Sign In
             </Link>
           </div>
+        </div>
+
+
+        <div className="grid md:grid-cols-3 gap-8 mx-auto max-w-5xl">
+            <div className="bg-white shadow-sm rounded-xl p-6 border border-gray-100">
+                <div>
+                    <Zap className="h-6 w-6 text-indigo-600 mr-3" />
+                    <h3 className="text-lg font-semibold text-gray-900">
+                        Lightning Fast
+                    </h3>
+                </div>
+                <p className="text-gray-600">
+                    Create and access your notes instantly without real-time sync
+                    technology.
+                </p>
+            </div>
+            <div className="bg-white shadow-sm rounded-xl p-6 border border-gray-100">
+                <div>
+                    <Lock className="h-6 w-6 text-indigo-600 mr-3" />
+                    <h3 className="text-lg font-semibold text-gray-900">
+                        Secure & Private
+                    </h3>
+                </div>
+                <p className="text-gray-600">
+                    Your notes are protected with enterprise-grade security and encryption.
+                </p>
+          </div>
+          <div className="bg-white shadow-sm rounded-xl p-6 border border-gray-100">
+                <div>
+              <CheckCircle className="h-6 w-6 text-indigo-600 mr-3" />
+                <h3 className="text-lg font-semibold text-gray-900">
+                    Easy to Use
+                </h3>
+                </div>
+                <p className="text-gray-600">
+                    Clean and intuitive interface that lets you focus on what matters most.
+                </p>
+            </div>
         </div>
       </div>
     </div>
