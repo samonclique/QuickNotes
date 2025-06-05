@@ -25,8 +25,8 @@ function NoteForm() {
             setError(null)
             setLoading(true)
             await addDoc(notesCollectionRef, {
-                title: title.trim,
-                content: content.trim,
+                title: title.trim(),
+                content: content.trim(),
                 userId: user.uid,
                 createdAt: serverTimestamp()
             })
@@ -44,7 +44,7 @@ function NoteForm() {
         }
     }
   return (
-    <div className="max-w-md mx-auto mt-10 p-6 mb-8 bg-white rounded-lg shadow-md">
+    <div className="min-w-md mx-auto mt-10 p-6 mb-8 bg-white rounded-lg shadow-md">
       <div className="flex items-center mb-4">
         <PenLine className="w-5 h-5 text-indigo-600 mr-2" />
         <h2 className="text-xl font-semibold text-gray-800 mb-4">Create a Note</h2>

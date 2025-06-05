@@ -1,8 +1,7 @@
 import React from 'react'
 import { doc, getDoc, deleteDoc } from 'firebase/firestore'
 import { db } from '../../firebaseconfig.js'
-import { useAuth } from '../context/AuthContext.jsx'
-import { useEffect, useState } from 'react'
+import {  useState } from 'react'
 import { Trash2 } from 'lucide-react'
 
 function NoteCard({note}) {
