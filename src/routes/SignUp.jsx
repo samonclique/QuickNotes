@@ -1,11 +1,51 @@
 import React from 'react'
 import { Notebook } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link,useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 function SignUp() {
     const [email, setEmail] = React.useState('')
     const [password, setPassword] = React.useState('')
     const [passwordConfirm, setPasswordConfirm] = React.useState('')
+    const [error, setError] = React.useState(null)
+    const [loading, setLoading] = React.useState(false)
+
+    const { signup } = useAuth();
+    const navigate = useNavigate();
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (!email || !password || !passwordConfirm) {
+            setError("All fields are required");
+            return;
+        }
+        if (password.length < 6) {
+            setError("Password must be at least 6 characters long");
+            return;
+        }
+        if (!/\S+@\S+\.\S+/.test(email)) {
+            setError("Invalid email format");
+            return;
+        }
+
+        if (password !== passwordConfirm) {
+            setError("Passwords do not match");
+            return;
+        }
+        try {
+            setError(null);
+            setLoading(true);
+            await signup(email, password);
+            navigate('/dashboard');
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+
   return (
      <div className="max-w-md mx-auto mt-10 rounded-lg">
       <div className="bg-white p-8 rounded-lg shadow-md">
@@ -18,8 +58,15 @@ function SignUp() {
             Start taking notes with QuickNotes
             </p>
 
+            
+            {error && (
+            <div className="bg-red-50 p-3 rounded-md mb-4 text-red-500 text-sm">
+                {error}
+            </div>
+            )}
 
-          <form className="mt-4" action="">
+
+          <form className="mt-4" onSubmit={handleSubmit}>
             <div className="mb-4">
               <label
                 htmlFor="email"
@@ -77,8 +124,9 @@ function SignUp() {
               className="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition-colors focus:outline-none focus:ring-2
             focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
               type="submit"
+                disabled={loading}
             >
-              Sign up
+              {loading ? "Creating Account..." : "Sign up"}
             </button>
           </form>
 
